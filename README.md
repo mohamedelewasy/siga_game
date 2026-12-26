@@ -110,11 +110,30 @@ test/                   Automated tests
 
 ## Deploying
 
-Siga needs an always-on server, such as a VPS or a Render web service. Serverless hosting doesn't work, because rooms live in memory and players stay connected.
+Siga needs an always-on server that runs as a single process. Serverless hosting such as Vercel doesn't fit, because rooms live in one server's memory.
+
+### Render
+
+[render.yaml](render.yaml) has all the settings. In Render, create a new Blueprint and pick this repository. Set `SITE_URL` too if you use your own domain.
+
+The free plan sleeps after 15 minutes without traffic and can restart at any time, which closes open rooms. A new deploy closes them too.
+
+### Another host
 
 1. Set `HOST=0.0.0.0`, `NODE_ENV=production` and `SITE_URL`.
-2. Set `TRUST_PROXY` to match your host. If it's too low, all players share one IP and hit the limits together. If it's too high, players can fake their IP.
+2. Set `TRUST_PROXY` to the number of proxies in front of the server.
 3. If you run your own reverse proxy, let WebSockets through and pass on the original `Host` header. The server refuses connections from other websites, and uses that header to tell.
+
+### Check `TRUST_PROXY`
+
+If it's too low, all players share one IP and hit the limits together. If it's too high, players can fake their IP. To check it after deploying, replace the address below and send 70 requests with fake IPs:
+
+```bash
+for i in $(seq 70); do curl -s -o /dev/null -w '%{http_code}\n' -H "X-Forwarded-For: 10.0.0.$i" https://YOUR-SITE/api/rooms/suggestions; done | sort | uniq -c
+```
+
+1. Some answers should be `429`. If they are all `200`, the limit isn't tracking your real IP.
+2. Within the same minute, open `https://YOUR-SITE/api/rooms/suggestions` on a phone using mobile data. It should still show room numbers. If it says "Too many tries", the value is too low.
 
 ## Author
 
