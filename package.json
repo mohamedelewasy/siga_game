@@ -1,0 +1,9 @@
+{
+  "name": "siga",
+  "version": "1.0.0",
+  "description": "A two-player board game: wake up your 3 flags, then line them up to win",
+  "private": true,
+  "scripts": {
+    "start": "node server.js"
+  }
+}
