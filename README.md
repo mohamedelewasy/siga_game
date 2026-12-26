@@ -54,7 +54,7 @@ Set these as environment variables:
 |---|---|---|
 | `PORT` | `3000` | Port to listen on |
 | `HOST` | `127.0.0.1` | Address to listen on. Use `0.0.0.0` to accept connections from other devices |
-| `SITE_URL` | `RENDER_EXTERNAL_URL` if set, otherwise `http://localhost:PORT` | Public address, used for search engines and link previews |
+| `SITE_URL` | `http://localhost:PORT` | Public address, used for search engines and link previews |
 | `TRUST_PROXY` | `0` | Number of proxies in front of the server, used to find each player's real IP |
 
 The game's limits are in [constants.js](constants.js):
@@ -110,30 +110,44 @@ test/                   Automated tests
 
 ## Deploying
 
-Siga needs an always-on server that runs as a single process. Serverless hosting such as Vercel doesn't fit, because rooms live in one server's memory.
+Siga needs an always-on server that runs as a single process, because rooms live in its memory. Serverless hosting such as Vercel doesn't fit.
 
-### Render
+These steps are for an Ubuntu or Debian VPS with Node.js 22.1 or newer, Git, nginx, Certbot and [PM2](https://pm2.keymetrics.io). The domain must already point to the server.
 
-[render.yaml](render.yaml) has all the settings. In Render, create a new Blueprint and pick this repository. Set `SITE_URL` too if you use your own domain.
+1. Install the game:
 
-The free plan sleeps after 15 minutes without traffic and can restart at any time, which closes open rooms. A new deploy closes them too.
+   ```bash
+   cd /home/deploy
+   git clone https://github.com/mohamedelewasy/siga_game.git
+   cd siga_game
+   npm ci --omit=dev
+   ```
 
-### Another host
+2. Start it with PM2. The settings, including the port and domain, are in [ecosystem.config.cjs](ecosystem.config.cjs):
 
-1. Set `HOST=0.0.0.0`, `NODE_ENV=production` and `SITE_URL`.
-2. Set `TRUST_PROXY` to the number of proxies in front of the server.
-3. If you run your own reverse proxy, let WebSockets through and pass on the original `Host` header. The server refuses connections from other websites, and uses that header to tell.
+   ```bash
+   pm2 start ecosystem.config.cjs
+   pm2 save
+   ```
 
-### Check `TRUST_PROXY`
+   Run `pm2 startup` once and follow what it prints, so the game comes back after a reboot.
 
-If it's too low, all players share one IP and hit the limits together. If it's too high, players can fake their IP. To check it after deploying, replace the address below and send 70 requests with fake IPs:
+3. Add the nginx site from [deploy/nginx.conf](deploy/nginx.conf), then turn on HTTPS:
+
+   ```bash
+   sudo cp deploy/nginx.conf /etc/nginx/sites-available/siga
+   sudo ln -s /etc/nginx/sites-available/siga /etc/nginx/sites-enabled/siga
+   sudo nginx -t && sudo systemctl reload nginx
+   sudo certbot --nginx -d siga-xo.duckdns.org
+   ```
+
+To update the live game, run this in the project folder. It restarts the server, which closes open rooms:
 
 ```bash
-for i in $(seq 70); do curl -s -o /dev/null -w '%{http_code}\n' -H "X-Forwarded-For: 10.0.0.$i" https://YOUR-SITE/api/rooms/suggestions; done | sort | uniq -c
+git pull && npm ci --omit=dev && pm2 restart siga
 ```
 
-1. Some answers should be `429`. If they are all `200`, the limit isn't tracking your real IP.
-2. Within the same minute, open `https://YOUR-SITE/api/rooms/suggestions` on a phone using mobile data. It should still show room numbers. If it says "Too many tries", the value is too low.
+`TRUST_PROXY` is the number of proxies in front of the server, which is 1 for nginx alone. If it's too low, all players share one IP and hit the limits together. If it's too high, players can fake their IP.
 
 ## Author
 
