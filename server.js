@@ -7,6 +7,9 @@ const INDEX = { file: 'index.html', type: 'text/html' };
 const ROUTES = {
   '/': INDEX,
   '/index.html': INDEX,
+  '/game.html': { file: 'game.html', type: 'text/html' },
+  '/assets/shared.css': { file: 'assets/shared.css', type: 'text/css' },
+  '/assets/landing.css': { file: 'assets/landing.css', type: 'text/css' },
   '/assets/main.css': { file: 'assets/main.css', type: 'text/css' },
   '/assets/script.js': { file: 'assets/script.js', type: 'text/javascript' },
 };

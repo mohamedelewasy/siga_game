@@ -4,6 +4,10 @@
   "description": "A two-player board game: wake up your 3 flags, then line them up to win",
   "private": true,
   "scripts": {
-    "start": "node server.js"
+    "start": "node server.js",
+    "dev": "nodemon --watch server.js server.js"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
   }
 }

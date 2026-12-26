@@ -1,0 +1,86 @@
+:root {
+  color-scheme: dark;
+  --bg: #11161c;
+  --cell: #1c242d;
+  --cell-hover: #25303b;
+  --text: #eef2f5;
+  --muted: #9aa8b5;
+  --x: #ffb02e;
+  --o: #45d6c4;
+  --gap: 10px;
+}
+
+* { box-sizing: border-box; margin: 0; }
+
+body {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: var(--bg);
+  color: var(--text);
+  font-family: ui-rounded, "SF Pro Rounded", system-ui, sans-serif;
+}
+
+.x { --color: var(--x); }
+.o { --color: var(--o); }
+
+.board { position: relative; }
+
+.cells {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--gap);
+}
+
+.cell {
+  position: relative;
+  aspect-ratio: 1;
+  border: 0;
+  border-radius: 18px;
+  background: var(--cell);
+  cursor: default;
+  transition: background 0.2s;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.cell.win { background: color-mix(in srgb, var(--color) 28%, var(--cell)); }
+
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--text);
+  outline-offset: 2px;
+}
+
+.flag {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: calc((100% - 2 * var(--gap)) / 3);
+  aspect-ratio: 1;
+  pointer-events: none;
+  transform: translate(
+    calc(var(--col) * (100% + var(--gap))),
+    calc(var(--row) * (100% + var(--gap)))
+  );
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.flag svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 24%;
+  overflow: visible;
+  fill: none;
+  stroke: var(--color);
+  stroke-width: 18;
+  stroke-linecap: round;
+  transition: opacity 0.2s, transform 0.2s, stroke-width 0.2s;
+}
+
+.flag.idle svg { opacity: 0.42; stroke-width: 9; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

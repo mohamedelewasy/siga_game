@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Play Siga</title>
+<link rel="stylesheet" href="assets/shared.css">
+<link rel="stylesheet" href="assets/main.css">
+</head>
+<body>
+<main>
+  <header>
+    <a href="index.html">Home</a>
+    <h1>Siga</h1>
+  </header>
+
+  <div class="score">
+    <div class="player x" id="player-X"><span>X</span><span id="score-X">0</span></div>
+    <div class="player o" id="player-O"><span>O</span><span id="score-O">0</span></div>
+  </div>
+
+  <p id="status" role="status"></p>
+
+  <div class="board">
+    <div class="cells" id="cells"></div>
+    <div id="flags" aria-hidden="true"></div>
+  </div>
+
+  <p class="hint">Faded flags are idle until you move them. Wake up all 3, then line them up to win.</p>
+
+  <button id="new-round" type="button">New round</button>
+</main>
+
+<script src="assets/script.js"></script>
+</body>
+</html>
