@@ -37,6 +37,9 @@ h1 {
 .demo .cell { border-radius: 14px; }
 
 .play {
+  border: 0;
+  cursor: pointer;
+  font-family: inherit;
   padding: 16px 64px;
   border-radius: 999px;
   background: var(--x);
@@ -128,4 +131,32 @@ h2 {
   padding: 8px 4px;
   color: var(--text);
   text-underline-offset: 4px;
+}
+
+.step:not([hidden]) {
+  display: grid;
+  gap: 24px;
+}
+
+.step .text-button { justify-self: center; }
+
+.choices {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  text-align: center;
+}
+
+.choices .button { padding-block: 20px; }
+
+#invite .button-row {
+  display: grid;
+  justify-content: stretch;
+  text-align: center;
+}
+
+.help {
+  color: var(--muted);
+  font-size: 0.9375rem;
+  line-height: 1.4;
 }

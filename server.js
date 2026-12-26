@@ -1,31 +1,16 @@
-const http = require('node:http');
-const fs = require('node:fs');
-const path = require('node:path');
+import { createSigaServer } from './server/app.js';
 
+const HOST = process.env.HOST || '127.0.0.1';
 const PORT = process.env.PORT || 3000;
-const INDEX = { file: 'index.html', type: 'text/html' };
-const ROUTES = {
-  '/': INDEX,
-  '/index.html': INDEX,
-  '/game.html': { file: 'game.html', type: 'text/html' },
-  '/assets/shared.css': { file: 'assets/shared.css', type: 'text/css' },
-  '/assets/landing.css': { file: 'assets/landing.css', type: 'text/css' },
-  '/assets/landing.js': { file: 'assets/landing.js', type: 'text/javascript' },
-  '/assets/main.css': { file: 'assets/main.css', type: 'text/css' },
-  '/assets/script.js': { file: 'assets/script.js', type: 'text/javascript' },
-};
+// How many proxies sit in front of the server. Leave at 0 when there are none.
+const TRUST_PROXY = Number(process.env.TRUST_PROXY || 0);
 
-http
-  .createServer((req, res) => {
-    const [pathname] = req.url.split('?');
-    if (!Object.hasOwn(ROUTES, pathname)) {
-      res.writeHead(404).end('Not found');
-      return;
-    }
-    const { file, type } = ROUTES[pathname];
-    res.writeHead(200, { 'Content-Type': `${type}; charset=utf-8` });
-    fs.createReadStream(path.join(__dirname, file)).pipe(res);
-  })
-  .listen(PORT, '127.0.0.1', () => {
-    console.log(`Siga is running at http://localhost:${PORT}`);
-  });
+if (!Number.isInteger(TRUST_PROXY) || TRUST_PROXY < 0) {
+  throw new Error('TRUST_PROXY must be a whole number, such as 0 or 1.');
+}
+
+const { httpServer } = createSigaServer({ trustedProxies: TRUST_PROXY });
+
+httpServer.listen(PORT, HOST, () => {
+  console.log(`Siga is running at http://${HOST === '127.0.0.1' ? 'localhost' : HOST}:${PORT}`);
+});

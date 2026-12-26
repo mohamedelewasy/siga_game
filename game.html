@@ -14,23 +14,57 @@
     <h1>Siga</h1>
   </header>
 
-  <div class="score">
-    <div class="player x" id="player-X"><span>X</span><span id="score-X">0</span></div>
-    <div class="player o" id="player-O"><span>O</span><span id="score-O">0</span></div>
+  <div id="game">
+    <div id="room-bar" hidden>
+      <p>Room <strong id="room-key"></strong></p>
+      <button class="text-button" id="copy-invite" type="button">Copy invite link</button>
+      <button class="text-button" id="edit-name" type="button">Change name</button>
+    </div>
+
+    <div class="score">
+      <div class="player x" id="player-X">
+        <span class="symbol">X</span><span class="name" id="name-X"></span><span id="score-X">0</span>
+      </div>
+      <div class="player o" id="player-O">
+        <span class="symbol">O</span><span class="name" id="name-O"></span><span id="score-O">0</span>
+      </div>
+    </div>
+
+    <p id="status" role="status"></p>
+
+    <div class="board">
+      <div class="cells" id="cells"></div>
+      <div id="flags" aria-hidden="true"></div>
+    </div>
+
+    <p class="hint" id="hint">Faded flags are idle until you move them. Wake up all 3, then line them up to win.</p>
+
+    <button class="button" id="new-round" type="button">New round</button>
   </div>
 
-  <p id="status" role="status"></p>
-
-  <div class="board">
-    <div class="cells" id="cells"></div>
-    <div id="flags" aria-hidden="true"></div>
-  </div>
-
-  <p class="hint">Faded flags are idle until you move them. Wake up all 3, then line them up to win.</p>
-
-  <button id="new-round" type="button">New round</button>
+  <section id="notice" hidden>
+    <p id="notice-message" role="alert"></p>
+    <p class="hint" id="notice-rooms-label">These rooms are free:</p>
+    <div class="button-row" id="notice-rooms"></div>
+    <a href="index.html">Back to home</a>
+  </section>
 </main>
 
-<script src="assets/script.js"></script>
+<dialog id="name-dialog" aria-labelledby="name-title">
+  <form id="name-form">
+    <h2 id="name-title">Change your name</h2>
+    <div class="field">
+      <label for="name-input">Name</label>
+      <input id="name-input" name="name" maxlength="20" required autocomplete="nickname">
+    </div>
+    <p class="error" id="name-error" role="alert"></p>
+    <div class="button-row">
+      <button class="button primary" type="submit">Save name</button>
+      <button class="button" id="name-cancel" type="button">Cancel</button>
+    </div>
+  </form>
+</dialog>
+
+<script type="module" src="assets/game.js"></script>
 </body>
 </html>

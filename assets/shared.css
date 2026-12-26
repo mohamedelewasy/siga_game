@@ -22,6 +22,76 @@ body {
   font-family: ui-rounded, "SF Pro Rounded", system-ui, sans-serif;
 }
 
+.button {
+  display: inline-block;
+  padding: 12px 28px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--cell);
+  color: var(--text);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.button:hover { background: var(--cell-hover); }
+.button:disabled { color: var(--muted); cursor: default; }
+.button.primary { background: var(--x); color: var(--bg); }
+.button.primary:hover { background: color-mix(in srgb, var(--x) 82%, white); }
+
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.text-button {
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.9375rem;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+
+.text-button:hover { color: var(--text); }
+
+dialog {
+  width: min(100% - 32px, 420px);
+  margin: auto;
+  padding: 28px 24px;
+  border: 1px solid var(--cell-hover);
+  border-radius: 24px;
+  background: var(--bg);
+  color: var(--text);
+}
+
+dialog::backdrop { background: rgb(0 0 0 / 0.65); }
+dialog h2 { font-size: 1.5rem; font-weight: 700; text-align: center; }
+dialog form { display: grid; gap: 20px; }
+
+.field { display: grid; gap: 8px; }
+.field label { font-weight: 600; }
+
+input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--muted);
+  border-radius: 12px;
+  background: var(--cell);
+  color: var(--text);
+  font: inherit;
+}
+
+.error { color: #ff9b8a; line-height: 1.4; }
+.error:empty { display: none; }
+
 .x { --color: var(--x); }
 .o { --color: var(--o); }
 
@@ -47,7 +117,8 @@ body {
 .cell.win { background: color-mix(in srgb, var(--color) 28%, var(--cell)); }
 
 a:focus-visible,
-button:focus-visible {
+button:focus-visible,
+input:focus-visible {
   outline: 3px solid var(--text);
   outline-offset: 2px;
 }

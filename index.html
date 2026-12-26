@@ -34,8 +34,8 @@
       <div class="flag o idle" style="--row: 2; --col: 1"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42"/></svg></div>
     </div>
 
-    <a class="play" href="game.html">Play</a>
-    <p class="note">Two players, one screen</p>
+    <button class="play" id="play" type="button">Play</button>
+    <p class="note">Play against the bot or a friend</p>
   </section>
 
   <section class="rules">
@@ -59,6 +59,44 @@
   </section>
 </main>
 
+<dialog id="play-dialog" aria-labelledby="play-title">
+  <div class="step" id="step-players">
+    <h2 id="play-title">How many players?</h2>
+    <div class="choices">
+      <a class="button primary" href="game.html">Myself</a>
+      <button class="button primary" id="choose-friend" type="button">Friend</button>
+    </div>
+    <button class="text-button" data-close type="button">Cancel</button>
+  </div>
+
+  <div class="step" id="step-friend" hidden>
+    <h2>Play with a friend</h2>
+
+    <div class="field" id="invite">
+      <label for="invite-link">Send your friend this link</label>
+      <input id="invite-link" readonly>
+      <div class="button-row">
+        <button class="button" id="copy-link" type="button">Copy link</button>
+        <a class="button primary" id="open-room">Open your room</a>
+      </div>
+    </div>
+
+    <form id="room-form" novalidate>
+      <div class="field">
+        <label for="room-input">Or enter a room number</label>
+        <input id="room-input" name="room" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="room-help">
+        <p class="help" id="room-help">2 to 5 letters or numbers. If the room doesn't exist yet, we'll create it.</p>
+      </div>
+      <button class="button" type="submit">Enter room</button>
+    </form>
+
+    <p class="error" id="room-error" role="alert"></p>
+    <div class="button-row" id="room-suggestions"></div>
+    <button class="text-button" id="back" type="button">Back</button>
+  </div>
+</dialog>
+
 <script src="assets/landing.js"></script>
+<script type="module" src="assets/play-dialog.js"></script>
 </body>
 </html>

@@ -5,9 +5,20 @@
   "private": true,
   "scripts": {
     "start": "node server.js",
-    "dev": "nodemon --watch server.js server.js"
+    "dev": "nodemon --watch server.js --watch server --watch constants.js --watch assets/rules.js server.js",
+    "test": "node --test"
   },
   "devDependencies": {
-    "nodemon": "^3.1.14"
+    "nodemon": "^3.1.14",
+    "socket.io-client": "^4.8.4"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "node-cache": "^5.1.2",
+    "socket.io": "^4.8.4"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=22.1"
   }
 }

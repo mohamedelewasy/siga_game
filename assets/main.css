@@ -1,10 +1,41 @@
 main {
-  /* 360px is the height of everything except the square board */
-  width: min(100%, 420px, max(240px, 100dvh - 360px));
+  /* --chrome is the height of everything except the square board */
+  --chrome: 360px;
+  width: min(100%, 420px);
   display: grid;
   gap: 20px;
   text-align: center;
 }
+
+main:has(#room-bar:not([hidden])) { --chrome: 410px; }
+
+.board {
+  justify-self: center;
+  width: min(100%, max(200px, 100dvh - var(--chrome)));
+}
+
+#game:not([hidden]) {
+  display: grid;
+  gap: 20px;
+}
+
+#room-bar:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: baseline;
+  gap: 4px 16px;
+}
+
+#notice:not([hidden]) {
+  display: grid;
+  justify-items: center;
+  gap: 20px;
+  padding-block: 40px;
+}
+
+#notice a:not(.button) { color: var(--text); text-underline-offset: 4px; }
+#notice-message { font-size: 1.25rem; line-height: 1.4; text-wrap: balance; }
 
 header {
   display: grid;
@@ -35,9 +66,10 @@ h1 {
 
 .player {
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  padding: 10px 18px;
+  gap: 7px;
+  min-width: 0;
+  padding: 10px 12px;
   border-radius: 14px;
   border: 2px solid transparent;
   background: var(--cell);
@@ -48,7 +80,26 @@ h1 {
 }
 
 .player.current { border-color: var(--color); }
-.player span:first-child { color: var(--color); }
+.player .symbol { color: var(--color); }
+
+.player .name {
+  flex: 1;
+  overflow: hidden;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.player.you .name::after {
+  content: "You";
+  display: block;
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+.player.away .name { color: var(--muted); }
 
 #status {
   min-height: 1.5em;
@@ -75,18 +126,5 @@ h1 {
 
 .hint { color: var(--muted); font-size: 0.9375rem; line-height: 1.5; }
 
-#new-round {
-  justify-self: center;
-  padding: 12px 28px;
-  border: 0;
-  border-radius: 999px;
-  background: var(--cell);
-  color: var(--text);
-  font: inherit;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background 0.2s;
-}
-
-#new-round:hover { background: var(--cell-hover); }
+#new-round { justify-self: center; }
 #new-round.ready { background: var(--text); color: var(--bg); }
