@@ -51,6 +51,7 @@ header a {
 }
 
 header a:hover { color: var(--text); }
+#flip-board { justify-self: end; }
 
 h1 {
   font-size: 1.25rem;

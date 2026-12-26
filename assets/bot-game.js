@@ -39,6 +39,7 @@ export function startBotGame() {
       game,
       score,
       names: NAMES,
+      bottomPlayer: YOU,
       playableBy: !game.winner && !isBotTurn ? YOU : null,
       status: describeStatus(),
       newRound: { label: 'New round', ready: game.winner !== null },

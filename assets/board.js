@@ -9,11 +9,16 @@ export function createBoard({ cellsEl, flagsEl, onMove }) {
   let game = null;
   let playableBy = null;
   let selected = null;
+  let isFlipped = false;
 
-  const cellEls = CELL_NAMES.map((_, cell) => {
+  // Flipping turns the board 180 degrees, so this converts both ways between cells and positions.
+  const flip = (index) => (isFlipped ? CELL_NAMES.length - 1 - index : index);
+
+  // Buttons stay in place on screen, so keyboard order still matches what players see.
+  const buttonEls = CELL_NAMES.map((_, position) => {
     const el = document.createElement('button');
     el.type = 'button';
-    el.addEventListener('click', () => onCellClick(cell));
+    el.addEventListener('click', () => onCellClick(flip(position)));
     cellsEl.append(el);
     return el;
   });
@@ -53,7 +58,8 @@ export function createBoard({ cellsEl, flagsEl, onMove }) {
   function render() {
     const color = game.turn.toLowerCase();
 
-    cellEls.forEach((el, cell) => {
+    buttonEls.forEach((el, position) => {
+      const cell = flip(position);
       const flag = game.flags.find((candidate) => candidate.cell === cell);
       const isTarget = !flag && selected !== null;
       const isOwnFlag = playableBy !== null && flag?.player === playableBy;
@@ -67,22 +73,24 @@ export function createBoard({ cellsEl, flagsEl, onMove }) {
     game.flags.forEach((flag, index) => {
       flagEls[index] ??= createFlagEl(flag);
       const el = flagEls[index];
+      const position = flip(flag.cell);
       el.className = `flag ${flag.player.toLowerCase()}`;
       el.classList.toggle('idle', !flag.active);
       el.classList.toggle('selected', index === selected);
-      el.style.setProperty('--row', Math.floor(flag.cell / 3));
-      el.style.setProperty('--col', flag.cell % 3);
+      el.style.setProperty('--row', Math.floor(position / 3));
+      el.style.setProperty('--col', position % 3);
     });
   }
 
   return {
     /** `player` is who may move right now, or null to lock the board. */
-    show(nextGame, player) {
+    show(nextGame, player, flipped) {
       const selectedMoved =
         selected !== null && nextGame.flags[selected].cell !== game.flags[selected].cell;
       if (!player || selectedMoved) selected = null;
       game = nextGame;
       playableBy = player;
+      isFlipped = flipped;
       render();
     },
   };

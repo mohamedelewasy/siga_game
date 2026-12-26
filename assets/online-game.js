@@ -57,6 +57,7 @@ export function startOnlineGame(rawKey) {
         [you]: room.players[you].name,
         [opponentSeat]: opponent?.name ?? 'Waiting',
       },
+      bottomPlayer: you,
       you,
       away: opponent?.connected ? null : opponentSeat,
       playableBy: canMove ? you : null,

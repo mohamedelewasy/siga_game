@@ -10,11 +10,32 @@ export function createView({ onMove, onNewRound }) {
   const defaultHint = hintEl.textContent;
   const board = createBoard({ cellsEl: byId('cells'), flagsEl: byId('flags'), onMove });
 
+  let isFlippedByUser = false;
+  let showBoard = () => {};
+
   newRoundEl.addEventListener('click', onNewRound);
+  byId('flip-board').addEventListener('click', () => {
+    isFlippedByUser = !isFlippedByUser;
+    showBoard();
+  });
 
   return {
-    render({ game, score, names, you = null, away = null, playableBy, status, hint = defaultHint, newRound }) {
-      board.show(game, playableBy);
+    /** `bottomPlayer` gets their own flags at the bottom, unless the user flips the board. */
+    render({
+      game,
+      score,
+      names,
+      bottomPlayer,
+      you = null,
+      away = null,
+      playableBy,
+      status,
+      hint = defaultHint,
+      newRound,
+    }) {
+      // X starts at the top of an unflipped board.
+      showBoard = () => board.show(game, playableBy, (bottomPlayer === 'X') !== isFlippedByUser);
+      showBoard();
 
       for (const player of PLAYERS) {
         byId(`name-${player}`).textContent = names[player];
@@ -37,6 +58,7 @@ export function createView({ onMove, onNewRound }) {
     /** Replaces the game with a message, plus links to other rooms if there are any. */
     showNotice(message, rooms = []) {
       byId('game').hidden = true;
+      byId('flip-board').hidden = true;
       byId('notice').hidden = false;
       byId('notice-message').textContent = message;
       byId('notice-rooms').replaceChildren(
