@@ -112,20 +112,21 @@ test/                   Automated tests
 
 Siga needs an always-on server that runs as a single process, because rooms live in its memory. Serverless hosting such as Vercel doesn't fit.
 
-These steps are for an Ubuntu or Debian VPS with Node.js 22.1 or newer, Git, nginx, Certbot and [PM2](https://pm2.keymetrics.io). The domain must already point to the server.
+These steps are for an Ubuntu or Debian VPS with Node.js 22.1 or newer, Git, nginx, Certbot and [PM2](https://pm2.keymetrics.io). The domain must already point to the server. Run them as root.
 
 1. Install the game:
 
    ```bash
-   cd /home/deploy
+   cd /home
    git clone https://github.com/mohamedelewasy/siga_game.git
    cd siga_game
    npm ci --omit=dev
    ```
 
-2. Start it with PM2. The settings, including the port and domain, are in [ecosystem.config.cjs](ecosystem.config.cjs):
+2. Create a limited user for the game, then start it with PM2. PM2 runs as root, but the game runs as `siga`, which can't log in or change the code. The settings, including the user, port and domain, are in [ecosystem.config.cjs](ecosystem.config.cjs):
 
    ```bash
+   useradd --system --user-group --no-create-home --home-dir /nonexistent --shell /usr/sbin/nologin siga
    pm2 start ecosystem.config.cjs
    pm2 save
    ```
@@ -135,17 +136,33 @@ These steps are for an Ubuntu or Debian VPS with Node.js 22.1 or newer, Git, ngi
 3. Add the nginx site from [deploy/nginx.conf](deploy/nginx.conf), then turn on HTTPS:
 
    ```bash
-   sudo cp deploy/nginx.conf /etc/nginx/sites-available/siga
-   sudo ln -s /etc/nginx/sites-available/siga /etc/nginx/sites-enabled/siga
-   sudo nginx -t && sudo systemctl reload nginx
-   sudo certbot --nginx -d siga-xo.duckdns.org
+   cp deploy/nginx.conf /etc/nginx/sites-available/siga
+   ln -s /etc/nginx/sites-available/siga /etc/nginx/sites-enabled/siga
+   nginx -t && systemctl reload nginx
+   certbot --nginx -d siga-xo.duckdns.org
    ```
 
-To update the live game, run this in the project folder. It restarts the server, which closes open rooms:
+### Automatic deploys
 
-```bash
-git pull && npm ci --omit=dev && pm2 restart siga
-```
+Every push to `main` runs the tests, then puts that commit live with [deploy.yml](.github/workflows/deploy.yml). Pull requests only run the tests, and changes to Markdown files alone don't deploy. A deploy restarts the server, which closes open rooms.
+
+GitHub signs in with a key that can only run [deploy/deploy.sh](deploy/deploy.sh). To set it up:
+
+1. On the server, install the script:
+
+   ```bash
+   install -m 755 /home/siga_game/deploy/deploy.sh /usr/local/bin/deploy-siga
+   ```
+
+2. Create a key pair just for this. Add its public half to `/root/.ssh/authorized_keys` on one line, starting with `restrict,command="/usr/local/bin/deploy-siga"`.
+3. Save the private half as the `DEPLOY_SSH_KEY` secret of the GitHub repository.
+
+The server's address and public host key are in `deploy.yml`. Update them if the server changes.
+
+Deploys never run code from the repo as root, so two files need a manual step after they change:
+
+- `deploy/deploy.sh`: run the install command above again.
+- `ecosystem.config.cjs`: run `pm2 delete siga && pm2 start ecosystem.config.cjs && pm2 save` in `/home/siga_game`.
 
 `TRUST_PROXY` is the number of proxies in front of the server, which is 1 for nginx alone. If it's too low, all players share one IP and hit the limits together. If it's too high, players can fake their IP.
 
