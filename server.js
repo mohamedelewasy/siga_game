@@ -9,7 +9,12 @@ if (!Number.isInteger(TRUST_PROXY) || TRUST_PROXY < 0) {
   throw new Error('TRUST_PROXY must be a whole number, such as 0 or 1.');
 }
 
-const { httpServer } = createSigaServer({ trustedProxies: TRUST_PROXY });
+// The public address for search engines and link previews. Render sets its own variable.
+const SITE_URL = new URL(
+  process.env.SITE_URL || process.env.RENDER_EXTERNAL_URL || `http://localhost:${PORT}`
+).origin;
+
+const { httpServer } = createSigaServer({ trustedProxies: TRUST_PROXY, siteUrl: SITE_URL });
 
 httpServer.listen(PORT, HOST, () => {
   console.log(`Siga is running at http://${HOST === '127.0.0.1' ? 'localhost' : HOST}:${PORT}`);

@@ -297,3 +297,41 @@ test('only the pages and assets are public', async () => {
     assert.notEqual((await get(path)).status, 200, path);
   }
 });
+
+test('pages, robots.txt and sitemap.xml use the public address', async () => {
+  const siteUrl = 'https://siga.example';
+  const { url } = await startServer({}, { siteUrl });
+  const text = async (path) => (await fetch(url + path)).text();
+
+  const home = await text('/');
+  assert.ok(home.includes(`<link rel="canonical" href="${siteUrl}/">`));
+  for (const page of [home, await text('/game.html')]) {
+    assert.equal(page.includes('{{'), false, 'no placeholder should be left');
+    assert.ok(page.includes(`content="${siteUrl}/assets/social-card.png"`));
+  }
+
+  const [, json] = home.match(/<script type="application\/ld\+json">(.*?)<\/script>/s);
+  const author = JSON.parse(json)['@graph'].find((item) => item['@type'] === 'Person');
+  assert.equal(author.name, 'Mohamed Ewasy');
+
+  const robots = await text('/robots.txt');
+  assert.match(robots, /User-agent: \*\nAllow: \//);
+  assert.equal(robots.includes('Disallow'), false);
+  assert.ok(robots.includes(`Sitemap: ${siteUrl}/sitemap.xml`));
+  assert.ok((await text('/sitemap.xml')).includes(`<loc>${siteUrl}/</loc>`));
+});
+
+test('/index.html redirects to the homepage address', async () => {
+  const { url } = await startServer();
+  const response = await fetch(`${url}/index.html`, { redirect: 'manual' });
+  assert.equal(response.status, 301);
+  assert.equal(response.headers.get('location'), '/');
+});
+
+test('only room links are kept out of search results', async () => {
+  const { url } = await startServer();
+  const robotsTag = async (path) => (await fetch(url + path)).headers.get('x-robots-tag');
+  assert.equal(await robotsTag('/'), null);
+  assert.equal(await robotsTag('/game.html'), null);
+  assert.equal(await robotsTag('/game.html?room=AB'), 'noindex');
+});

@@ -3,11 +3,66 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Siga is a two-player board game by Mohamed Ewasy. Wake up your 3 flags, then line them up to win.">
-<title>Siga, a two-player board game</title>
+<title>Siga, the smarter XO game by Mohamed Ewasy</title>
+<meta name="description" content="Siga is a smarter, more advanced XO (tic-tac-toe) game by Mohamed Ewasy. Move your 3 flags, line them up and win. Play free against a bot or a friend.">
+<meta name="author" content="Mohamed Ewasy">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="{{SITE_URL}}/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Siga">
+<meta property="og:url" content="{{SITE_URL}}/">
+<meta property="og:title" content="Siga, the smarter XO game">
+<meta property="og:description" content="Move your 3 flags, line them up and win. Play free against a bot or a friend.">
+<meta property="og:image" content="{{SITE_URL}}/assets/social-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Siga, the smarter XO game, created by Mohamed Ewasy">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="stylesheet" href="assets/shared.css">
 <link rel="stylesheet" href="assets/landing.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "{{SITE_URL}}/#website",
+      "url": "{{SITE_URL}}/",
+      "name": "Siga",
+      "inLanguage": "en",
+      "publisher": { "@id": "{{SITE_URL}}/#author" }
+    },
+    {
+      "@type": ["VideoGame", "WebApplication"],
+      "@id": "{{SITE_URL}}/#game",
+      "name": "Siga",
+      "url": "{{SITE_URL}}/",
+      "image": "{{SITE_URL}}/assets/social-card.png",
+      "description": "A smarter, more advanced version of XO (tic-tac-toe). Each player moves 3 flags around a 3x3 board. Every flag has to move at least once before it counts, and the first player to line up all 3 wins.",
+      "genre": ["Strategy", "Board game"],
+      "gamePlatform": "Web browser",
+      "applicationCategory": "GameApplication",
+      "operatingSystem": "Any",
+      "playMode": ["SinglePlayer", "MultiPlayer"],
+      "numberOfPlayers": { "@type": "QuantitativeValue", "minValue": 1, "maxValue": 2 },
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": 0, "priceCurrency": "USD" },
+      "author": { "@id": "{{SITE_URL}}/#author" }
+    },
+    {
+      "@type": "Person",
+      "@id": "{{SITE_URL}}/#author",
+      "name": "Mohamed Ewasy",
+      "alternateName": "Mohamed Mostafa El Ewasy",
+      "description": "Creator of Siga, a smarter version of XO.",
+      "url": "{{SITE_URL}}/#author",
+      "sameAs": ["https://www.linkedin.com/in/mohamed-mostafa-el-ewasy/"]
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <main>
@@ -39,6 +94,13 @@
     <p class="note">Play against the bot or a friend</p>
   </section>
 
+  <section class="about">
+    <h2>XO, but smarter</h2>
+    <p>Siga is a more advanced version of XO, also known as tic-tac-toe. You don't fill the board with new marks. Each player has just 3 flags, on the board from the start, and wins by moving them into a line.</p>
+    <p>That one change makes you think ahead. Every flag has to move at least once before it counts, any flag can jump to any empty cell, and the board never fills up, so there are no draws to settle for.</p>
+    <p>Play free in your browser, on your phone or computer. Take on the bot, or send a friend an invite link and play live.</p>
+  </section>
+
   <section class="rules">
     <h2>How to play</h2>
     <ol>
@@ -48,12 +110,13 @@
     </ol>
   </section>
 
-  <section class="creator">
+  <section class="creator" id="author">
     <h2>Created by</h2>
     <p class="name">Mohamed Ewasy</p>
+    <p class="bio">I designed and built Siga to give XO the strategy it was missing. Say hi, or tell me what you think of the game.</p>
     <a class="whatsapp" href="https://wa.me/201552159359" target="_blank" rel="noopener">WhatsApp: elewasy</a>
     <ul>
-      <li><a href="https://www.linkedin.com/in/mohamed-mostafa-el-ewasy/" target="_blank" rel="noopener">LinkedIn</a></li>
+      <li><a href="https://www.linkedin.com/in/mohamed-mostafa-el-ewasy/" target="_blank" rel="me noopener">LinkedIn</a></li>
       <li><a href="tel:+201552159359">+20 155 215 9359</a></li>
       <li><a href="mailto:eng.m.elewasy@gmail.com">eng.m.elewasy@gmail.com</a></li>
     </ul>

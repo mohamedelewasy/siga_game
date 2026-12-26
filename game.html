@@ -3,7 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Play Siga</title>
+<title>Play Siga online, the smarter XO game</title>
+<meta name="description" content="Play Siga in your browser, against a bot or live with a friend. Wake up your 3 flags, then line them up to win.">
+<meta name="author" content="Mohamed Ewasy">
+<!-- No og:url here: invite links share this page, and it could replace their room number. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Siga">
+<meta property="og:title" content="Let's play Siga">
+<meta property="og:description" content="The smarter XO game. Wake up your 3 flags, then line them up to win.">
+<meta property="og:image" content="{{SITE_URL}}/assets/social-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Siga, the smarter XO game, created by Mohamed Ewasy">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="stylesheet" href="assets/shared.css">
 <link rel="stylesheet" href="assets/main.css">
@@ -11,7 +23,7 @@
 <body>
 <main>
   <header>
-    <a href="index.html">Home</a>
+    <a href="/">Home</a>
     <h1><img src="assets/logo.svg" alt="" width="64" height="64">Siga</h1>
     <button class="text-button" id="flip-board" type="button">Flip board</button>
   </header>
@@ -48,7 +60,7 @@
     <p id="notice-message" role="alert"></p>
     <p class="hint" id="notice-rooms-label">These rooms are free:</p>
     <div class="button-row" id="notice-rooms"></div>
-    <a href="index.html">Back to home</a>
+    <a href="/">Back to home</a>
   </section>
 </main>
 
