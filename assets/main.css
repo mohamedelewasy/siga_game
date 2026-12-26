@@ -57,7 +57,10 @@ h1 {
   font-size: 1.25rem;
   font-weight: 700;
   letter-spacing: 0.02em;
+  gap: 6px;
 }
+
+h1 img { height: 24px; }
 
 .score {
   display: grid;

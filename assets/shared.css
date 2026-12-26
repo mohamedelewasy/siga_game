@@ -92,6 +92,13 @@ input {
 .error { color: #ff9b8a; line-height: 1.4; }
 .error:empty { display: none; }
 
+h1 {
+  display: inline-flex;
+  align-items: center;
+}
+
+h1 img { width: auto; }
+
 .x { --color: var(--x); }
 .o { --color: var(--o); }
 
