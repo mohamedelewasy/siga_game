@@ -28,7 +28,11 @@ h1 {
 .demo {
   --gap: 8px;
   width: min(100%, 264px);
+  transition: opacity 0.3s;
 }
+
+.demo.hidden { opacity: 0; }
+.demo.hidden :is(.cell, .flag, svg) { transition: none; }
 
 .demo .cell { border-radius: 14px; }
 
@@ -72,6 +76,7 @@ h2 {
 .rules li::marker { color: var(--o); font-weight: 700; }
 
 .creator {
+  --whatsapp: #25d366;
   display: grid;
   gap: 8px;
   padding: 32px 24px;
@@ -94,6 +99,20 @@ h2 {
   letter-spacing: -0.02em;
 }
 
+.whatsapp {
+  justify-self: center;
+  margin-top: 16px;
+  padding: 14px 28px;
+  border-radius: 999px;
+  background: var(--whatsapp);
+  color: var(--bg);
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+
+.whatsapp:hover { background: color-mix(in srgb, var(--whatsapp) 82%, white); }
+
 .creator ul {
   display: flex;
   flex-wrap: wrap;
@@ -109,31 +128,4 @@ h2 {
   padding: 8px 4px;
   color: var(--text);
   text-underline-offset: 4px;
-}
-
-/* The base styles show the finished win, which is what reduced-motion users see. */
-.mover { animation: mover-jump 6s infinite; }
-.mover svg { animation: mover-wake 6s infinite; }
-.demo .cell.win { animation: win-glow 6s infinite; }
-
-@keyframes mover-jump {
-  0% { opacity: 0; transform: translate(calc(2 * (100% + var(--gap))), 0); }
-  6%, 25% {
-    opacity: 1;
-    transform: translate(calc(2 * (100% + var(--gap))), 0);
-    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  33%, 90% { opacity: 1; transform: translate(calc(2 * (100% + var(--gap))), calc(2 * (100% + var(--gap)))); }
-  96%, 100% { opacity: 0; transform: translate(calc(2 * (100% + var(--gap))), calc(2 * (100% + var(--gap)))); }
-}
-
-@keyframes mover-wake {
-  0%, 25% { opacity: 0.42; stroke-width: 9; }
-  33%, 100% { opacity: 1; stroke-width: 18; }
-}
-
-@keyframes win-glow {
-  0%, 33% { background: var(--cell); }
-  40%, 90% { background: color-mix(in srgb, var(--color) 28%, var(--cell)); }
-  96%, 100% { background: var(--cell); }
 }
