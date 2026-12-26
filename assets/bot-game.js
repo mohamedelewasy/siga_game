@@ -1,5 +1,6 @@
 import { chooseMove } from './bot.js';
 import { applyMove, createGame, opponentOf } from './rules.js';
+import { track } from './track.js';
 import { createView } from './view.js';
 
 const YOU = 'X';
@@ -12,12 +13,20 @@ export function startBotGame() {
   let starter = YOU;
   let game = createGame(starter);
   let botTimer = null;
+  let hasStarted = false;
 
   const view = createView({ onMove: (move) => play(YOU, move), onNewRound: startNewRound });
 
   function play(player, move) {
+    if (player === YOU && !hasStarted) {
+      hasStarted = true;
+      track('bot-game-started');
+    }
     game = applyMove(game, player, move);
-    if (game.winner) score[game.winner] += 1;
+    if (game.winner) {
+      score[game.winner] += 1;
+      track('bot-round-finished', { winner: game.winner === YOU ? 'player' : 'bot' });
+    }
     update();
   }
 

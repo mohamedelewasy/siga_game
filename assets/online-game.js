@@ -3,6 +3,7 @@ import { copyWithFeedback } from './clipboard.js';
 import { getFingerprint } from './fingerprint.js';
 import { opponentOf } from './rules.js';
 import { getSeatToken, saveSeatToken } from './seats.js';
+import { track } from './track.js';
 import { createView } from './view.js';
 
 const byId = (id) => document.getElementById(id);
@@ -84,6 +85,8 @@ export function startOnlineGame(rawKey) {
     you = result.player;
     room = result.room;
     isConnected = true;
+    // A token means this player is coming back, which was already counted.
+    if (!request.token) track(room.players[opponentOf(you)] ? 'friend-game-started' : 'friend-room-opened');
     byId('room-key').textContent = room.key;
     byId('room-bar').hidden = false;
     update();
@@ -92,6 +95,8 @@ export function startOnlineGame(rawKey) {
   socket.on('room:state', (nextRoom) => {
     // The server broadcasts to a joining player just before it confirms their seat.
     if (!you) return;
+    // Only the winner reports the round, so it is counted once.
+    if (nextRoom.game.winner === you && !room.game.winner) track('friend-round-finished');
     room = nextRoom;
     if (room.players[opponentOf(you)]) leftName = null;
     update();

@@ -63,6 +63,8 @@
   ]
 }
 </script>
+<!-- Visitor stats without cookies. data-exclude-search keeps room numbers out of them. -->
+<script async src="https://stats-siga-xo.duckdns.org/script.js" data-website-id="5581655f-33c0-474c-af8e-3bf7d71cc70a" data-domains="siga-xo.duckdns.org" data-exclude-search="true"></script>
 </head>
 <body>
 <main>
@@ -90,7 +92,7 @@
       <div class="flag o idle" style="--row: 2; --col: 1"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42"/></svg></div>
     </div>
 
-    <button class="play" id="play" type="button">Play</button>
+    <button class="play" id="play" type="button" data-umami-event="play-clicked">Play</button>
     <p class="note">Play against the bot or a friend</p>
   </section>
 

@@ -166,6 +166,21 @@ Deploys never run code from the repo as root, so two files need a manual step af
 
 `TRUST_PROXY` is the number of proxies in front of the server, which is 1 for nginx alone. If it's too low, all players share one IP and hit the limits together. If it's too high, players can fake their IP.
 
+## Visitor stats
+
+Visits are counted by [Umami](https://umami.is), without cookies, at https://stats-siga-xo.duckdns.org. It only counts the live site, and room numbers are never sent. The script tag is in `index.html` and `game.html`, and [assets/track.js](assets/track.js) sends these events:
+
+| Event | Sent when |
+| --- | --- |
+| `play-clicked` | Someone presses Play on the landing page |
+| `bot-game-started` | A player makes their first move against the bot |
+| `bot-round-finished` | A bot round ends, with `winner` set to `player` or `bot` |
+| `friend-room-opened` | The first player enters a friend room |
+| `friend-game-started` | The second player joins |
+| `friend-round-finished` | A friend round ends |
+
+Umami runs on the same VPS from `/opt/umami`, with its own database. To update it, change the version in `docker-compose.yml` there, then run `docker compose up -d`.
+
 ## Author
 
 Created by **Mohamed Ewasy**. Find me on [LinkedIn](https://www.linkedin.com/in/mohamed-mostafa-el-ewasy/).
